@@ -4,7 +4,7 @@
 
 ## English
 
-**Last updated: November 2026**
+**Last updated: December 2026**
 
 ### 1. Data Controller
 
@@ -20,7 +20,7 @@ Email: service@mab-software.at
 
 Birthday Reminder is a mobile application that helps you remember birthdays. We are committed to protecting your privacy. This policy explains what data the app processes, how, and why.
 
-**All birthday and contact data remains on your device by default and is never transmitted to us.** Without any action on your part, no data leaves your device: both anonymized crash reporting (see section 3.4) and anonymous, non-personal usage statistics (see section 3.5) are disabled by default and only activated if you explicitly opt in. If you choose to create a backup, export or share a backup file, or share a birthday wish, that data can leave your device as a direct result of your own action — see sections 3.6 and 3.7.
+**All birthday and contact data remains on your device by default and is never transmitted to us.** Without any action on your part, no data leaves your device: both anonymized crash reporting (see section 3.4) and anonymous usage statistics (see section 3.5) are disabled by default and only activated if you explicitly opt in. If you choose to create a backup, export or share a backup file, or share a birthday wish, that data can leave your device as a direct result of your own action — see sections 3.6 and 3.7.
 
 ### 3. Data We Process
 
@@ -50,10 +50,14 @@ The app stores your preferences (e.g. notification settings, theme) locally usin
 To find and fix bugs, the app can send anonymized crash and error diagnostics using **Sentry** (Functional Software, Inc.). This is **disabled by default**. On first launch you are asked whether to allow it, and you can change your choice at any time in **Settings → Privacy**.
 
 If you opt in:
-- Crash reports are stored and processed on Sentry's **EU-based servers** (`de.sentry.io`). Sentry's operator is a US company; should data be accessed from outside the EU (e.g. for support or security operations), this is covered by the EU-U.S. Data Privacy Framework and the Standard Contractual Clauses in Sentry's Data Processing Agreement (Art. 45 and 46 GDPR).
-- Reports contain only technical diagnostics (app version, device model, OS version, stack traces, and — at 20% sampling — performance traces). **No birthdays, names, contacts, or other personal data are included** — exception values are redacted and user identifiers are stripped before sending.
+- Crash reports are stored and processed on Sentry's **EU-based servers** (`de.sentry.io`), on our behalf under a Data Processing Agreement (Art. 28 GDPR). Sentry's operator is a US company; should data be accessed from outside the EU (e.g. for support or security operations), this is covered by the EU-U.S. Data Privacy Framework and the Standard Contractual Clauses in Sentry's Data Processing Agreement (Art. 45 and 46 GDPR).
+- Reports contain only technical diagnostics (app version, device model, OS version, stack traces, and — at 20% sampling — performance traces). **No birthdays, names, or contacts are included** — exception values are redacted and user identifiers are stripped before sending.
 - Native crash reports (Android tombstones) may also be captured when enabled (`enableTombstone`) to aid diagnosis of low-level crashes.
 - IP addresses are **not stored** (`sendDefaultPii` is disabled and server-side IP storage is deactivated).
+- From the IP address, Sentry derives an approximate location (city and country), which it stores with the report.
+- A report also contains what happened shortly before the error (breadcrumbs): which screens were opened and which buttons were tapped, identified by fixed names from the app's code, not by what they show; whether the app was in the foreground; device events such as battery level, charging state and screen on or off; and the app's own log lines, from which error texts are removed.
+- A report that cannot be sent at once, for example while you are offline, waits in the app's private storage. If you switch crash reports off, it stays there and is sent only if you allow crash reports again.
+- Android itself records when the app crashed or stopped responding, also while crash reports are off. If you allow crash reports again, Sentry can report the most recent of these crashes afterwards.
 
 If you do not opt in, the crash reporting SDK is never initialized and no data is collected or stored.
 
@@ -62,8 +66,8 @@ If you do not opt in, the crash reporting SDK is never initialized and no data i
 To understand how the app is used across devices, the app can send **anonymous** usage statistics using **Aptabase**. This is **disabled by default**. On first launch you are asked whether to allow it, and you can change your choice at any time in **Settings → Privacy**.
 
 If you opt in:
-- Aptabase processes data on **EU-based servers** and collects **no personal data** and **no persistent device or user identifier** — events cannot be traced back to you or your device.
-- Only aggregate technical signals are collected: app version, OS version, device type, and these events, each sent without any further details unless noted:
+- Aptabase processes data on **EU-based servers**. There is **no persistent device or user identifier**, so events cannot be linked to you or your device across days.
+- Only technical signals are collected: the app version and build number, the operating system and its version, the language and region setting (for example `de_AT`), whether it is a debug build, the version of the Aptabase library, a random session identifier that changes after an hour without use, and these events, each sent without any further details unless noted:
   - the app was started (`app_started`);
   - a birthday wish was shared (`wish_shared`) or copied (`wish_copied`) — but not the wish text or who it was for;
   - a birthday was marked as done, and whether that was in the app or with the Done button on its reminder (`birthday_marked_done`) — but not whose birthday it was. A Done press made while the app is closed is kept on your device only as a number until the app next opens, then sent;
@@ -79,8 +83,9 @@ If you opt in:
   - the button that inserts the first-name placeholder into a wish message was tapped (`first_name_inserted`).
 
   **No birthdays, names, contacts, or message texts are ever included.**
+- Like every server on the internet, Aptabase receives your device's IP address and the user agent of the request. According to Aptabase, it uses them only in memory and does not store them: it derives your country and region (no finer location), which it stores with the events, and a pseudonymous identifier for the day, a keyed hash whose key changes every 24 hours and is deleted within 48 hours, so that events of different days cannot be connected.
 - Aptabase processes data on our behalf under a Data Processing Agreement.
-- Because this data is genuinely anonymous and cannot be linked to an individual, it falls outside the scope of the GDPR's personal-data rules. We nonetheless disclose it here for full transparency.
+- Events wait on your device until they are sent; on Android, in a file that is not part of device backups. If you switch usage statistics off, events not sent yet stay there and are sent only if you allow usage statistics again. Deleting all data in the app deletes them too.
 
 If you do not opt in, the analytics SDK is never initialized and no data is collected or stored.
 
@@ -96,7 +101,7 @@ You can also explicitly export the encrypted backup file yourself (e.g. via **Sh
 
 #### 3.7 Sharing a Birthday Wish (optional)
 
-If you tap **Share** or **Copy** on a birthday wish message, the app hands that message text — which may include the birthday person's first name — to your device's native share sheet or clipboard, so you can send it via an app of your choice. This is a one-time action you initiate; we do not see or store the content of that message.
+If you tap **Share** or **Copy** on a birthday wish message, the app hands that message text — which may include the birthday person's first name and the age they are turning — to your device's native share sheet or clipboard, so you can send it via an app of your choice. This is a one-time action you initiate; we do not see or store the content of that message.
 
 ### 4. Permissions
 
@@ -120,19 +125,21 @@ The processing of your data is based on:
 - **Art. 6(1)(a) GDPR — Consent:** You actively enter or import the birthday data and grant the requested permissions voluntarily. Anonymized crash reporting (section 3.4) and anonymous usage statistics (section 3.5) are each processed solely on the basis of your separate, revocable opt-in consent.
 - **Art. 6(1)(b) GDPR — Performance of a contract:** Processing is necessary to provide the core functionality of the app (birthday reminders) which you have chosen to use.
 
+The birthday and contact data of other people that you enter or import is processed by you for your own private purposes.
+
 ### 6. Data Retention
 
 Birthday data and settings are stored on your device until you delete them within the app or uninstall the app. We have no access to this data and cannot delete it on your behalf.
 
-If you opted in, crash reports (section 3.4) are deleted automatically by Sentry after at most 90 days. Anonymous usage statistics (section 3.5) are kept by Aptabase for up to 5 years; because they cannot be linked to you, they cannot be deleted on request. You can stop both at any time in **Settings → Privacy**.
+If you opted in, crash reports (section 3.4) are deleted automatically by Sentry after at most 90 days. Anonymous usage statistics (section 3.5) are kept by Aptabase for up to 5 years; because Aptabase cannot tell which events are yours, they cannot be deleted on request. You can stop both at any time in **Settings → Privacy**.
 
 ### 7. Data Sharing
 
-We do not share your birthday or contact data with any third parties, and the app contains no advertising SDKs. Two external providers are involved: **Sentry** (see section 3.4), used exclusively for anonymized crash reporting and only if you have opted in, and **Aptabase** (see section 3.5), used for anonymous, non-personal usage statistics and only if you have opted in. Both process data on EU-based servers and act as data processors on our behalf under Data Processing Agreements. If you export or share your backup file, or share a birthday wish, that data is handed directly to the app or service you select via your device's share function — we are not involved in and have no access to that transfer.
+We do not share your birthday or contact data with any third parties, and the app contains no advertising SDKs. Two external providers are involved: **Sentry** (see section 3.4), used exclusively for anonymized crash reporting and only if you have opted in, and **Aptabase** (see section 3.5), used for anonymous usage statistics and only if you have opted in. Both process data on EU-based servers and act as data processors on our behalf under Data Processing Agreements. If you export or share your backup file, or share a birthday wish, that data is handed directly to the app or service you select via your device's share function — we are not involved in and have no access to that transfer.
 
 ### 8. Third-Party Libraries
 
-The app uses open-source libraries for its core functionality (UI, local notifications, local database, navigation); none of these transmit personal data to external servers. Two libraries transmit data externally: the **Sentry** crash reporting SDK (only after you opt in, section 3.4) and the **Aptabase** analytics SDK (anonymous, non-personal statistics, section 3.5).
+The app uses open-source libraries for its core functionality (UI, local notifications, local database, navigation); none of these transmit personal data to external servers. Two libraries transmit data externally: the **Sentry** crash reporting SDK (only after you opt in, section 3.4) and the **Aptabase** analytics SDK (anonymous statistics, section 3.5).
 
 ### 9. Children's Privacy
 
@@ -146,7 +153,6 @@ As a data subject, you have the following rights:
 - **Right to rectification** (Art. 16 GDPR): You can edit any entry directly in the app.
 - **Right to erasure** (Art. 17 GDPR): You can delete individual entries or all data within the app, or uninstall the app.
 - **Right to data portability** (Art. 20 GDPR): You can export your birthday data at any time as a backup file via **Settings → Backup** (see section 3.6).
-- **Right to object** (Art. 21 GDPR): You can revoke any permission at any time in your device settings.
 - **Right to withdraw consent** (Art. 7(3) GDPR): You can withdraw your consent to crash reports and usage statistics at any time in **Settings → Privacy**. Withdrawal does not affect the lawfulness of processing before the withdrawal.
 
 Since all data is stored locally on your device and we have no access to it, most rights can be exercised directly within the app.
@@ -180,7 +186,7 @@ For any privacy-related questions, please contact us at:
 
 ## Deutsch
 
-**Zuletzt aktualisiert: November 2026**
+**Zuletzt aktualisiert: Dezember 2026**
 
 ### 1. Verantwortlicher
 
@@ -196,7 +202,7 @@ E-Mail: service@mab-software.at
 
 Birthday Reminder ist eine mobile Anwendung, die Ihnen hilft, Geburtstage nicht zu vergessen. Der Schutz Ihrer Privatsphäre ist uns wichtig. Diese Datenschutzerklärung erläutert, welche Daten die App verarbeitet, wie und warum.
 
-**Alle Geburtstags- und Kontaktdaten verbleiben standardmäßig auf Ihrem Gerät und werden niemals an uns übertragen.** Ohne eigenes Zutun verlassen keine Daten Ihr Gerät: Sowohl die anonymisierte Absturzberichterstattung (siehe Abschnitt 3.4) als auch anonyme, nicht personenbezogene Nutzungsstatistiken (siehe Abschnitt 3.5) sind standardmäßig deaktiviert und werden nur aktiviert, wenn Sie ausdrücklich zustimmen. Wenn Sie ein Backup erstellen, eine Backup-Datei exportieren oder teilen oder einen Geburtstagswunsch teilen, können diese Daten als unmittelbare Folge Ihrer eigenen Handlung Ihr Gerät verlassen — siehe Abschnitte 3.6 und 3.7.
+**Alle Geburtstags- und Kontaktdaten verbleiben standardmäßig auf Ihrem Gerät und werden niemals an uns übertragen.** Ohne eigenes Zutun verlassen keine Daten Ihr Gerät: Sowohl die anonymisierte Absturzberichterstattung (siehe Abschnitt 3.4) als auch anonyme Nutzungsstatistiken (siehe Abschnitt 3.5) sind standardmäßig deaktiviert und werden nur aktiviert, wenn Sie ausdrücklich zustimmen. Wenn Sie ein Backup erstellen, eine Backup-Datei exportieren oder teilen oder einen Geburtstagswunsch teilen, können diese Daten als unmittelbare Folge Ihrer eigenen Handlung Ihr Gerät verlassen — siehe Abschnitte 3.6 und 3.7.
 
 ### 3. Verarbeitete Daten
 
@@ -226,10 +232,14 @@ Die App speichert Ihre Einstellungen (z. B. Benachrichtigungseinstellungen, Desi
 Um Fehler zu finden und zu beheben, kann die App anonymisierte Absturz- und Fehlerdiagnosen mit **Sentry** (Functional Software, Inc.) senden. Dies ist **standardmäßig deaktiviert**. Beim ersten Start werden Sie gefragt, ob Sie dies erlauben möchten; Sie können Ihre Wahl jederzeit unter **Einstellungen → Datenschutz** ändern.
 
 Wenn Sie zustimmen:
-- Absturzberichte werden auf **Servern in der EU** (`de.sentry.io`) gespeichert und verarbeitet. Der Betreiber von Sentry ist ein US-Unternehmen; sollte ein Zugriff von außerhalb der EU erfolgen (z. B. für Support oder Sicherheitsbetrieb), ist dieser durch das EU-US Data Privacy Framework sowie die Standardvertragsklauseln im Auftragsverarbeitungsvertrag von Sentry abgesichert (Art. 45 und 46 DSGVO).
-- Berichte enthalten nur technische Diagnosedaten (App-Version, Gerätemodell, Betriebssystemversion, Stack-Traces sowie — bei 20 % Stichprobe — Performance-Traces). **Es werden keine Geburtstage, Namen, Kontakte oder sonstigen personenbezogenen Daten übermittelt** — Ausnahmetexte werden geschwärzt und Nutzerkennungen vor dem Senden entfernt.
+- Absturzberichte werden auf **Servern in der EU** (`de.sentry.io`) in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO) gespeichert und verarbeitet. Der Betreiber von Sentry ist ein US-Unternehmen; sollte ein Zugriff von außerhalb der EU erfolgen (z. B. für Support oder Sicherheitsbetrieb), ist dieser durch das EU-US Data Privacy Framework sowie die Standardvertragsklauseln im Auftragsverarbeitungsvertrag von Sentry abgesichert (Art. 45 und 46 DSGVO).
+- Berichte enthalten nur technische Diagnosedaten (App-Version, Gerätemodell, Betriebssystemversion, Stack-Traces sowie — bei 20 % Stichprobe — Performance-Traces). **Es werden keine Geburtstage, Namen oder Kontakte übermittelt** — Ausnahmetexte werden geschwärzt und Nutzerkennungen vor dem Senden entfernt.
 - Native Absturzberichte (Android-Tombstones) können bei aktivierter Tombstone-Erfassung zur Diagnose von systemnahen Abstürzen übermittelt werden.
 - IP-Adressen werden **nicht gespeichert** (`sendDefaultPii` ist deaktiviert und die serverseitige IP-Speicherung ist abgeschaltet).
+- Aus der IP-Adresse leitet Sentry einen ungefähren Standort (Stadt und Land) ab, der mit dem Bericht gespeichert wird.
+- Ein Bericht enthält außerdem, was kurz vor dem Fehler geschah (Breadcrumbs): welche Seiten geöffnet und welche Schaltflächen angetippt wurden, bezeichnet mit festen Namen aus dem Code der App, nicht mit dem, was sie anzeigen; ob die App im Vordergrund war; Geräteereignisse wie Akkustand, Ladezustand und Bildschirm an oder aus; sowie die eigenen Protokollzeilen der App, aus denen Fehlertexte entfernt werden.
+- Ein Bericht, der nicht sofort gesendet werden kann, zum Beispiel ohne Internetverbindung, wartet im privaten Speicher der App. Wenn Sie Absturzberichte abschalten, bleibt er dort und wird erst gesendet, wenn Sie Absturzberichte wieder erlauben.
+- Android selbst hält fest, wenn die App abgestürzt ist oder nicht mehr reagiert hat, auch während Absturzberichte abgeschaltet sind. Wenn Sie Absturzberichte wieder erlauben, kann Sentry den letzten dieser Abstürze nachträglich melden.
 
 Wenn Sie nicht zustimmen, wird das Absturzberichts-SDK niemals initialisiert und es werden keine Daten erhoben oder gespeichert.
 
@@ -238,8 +248,8 @@ Wenn Sie nicht zustimmen, wird das Absturzberichts-SDK niemals initialisiert und
 Um zu verstehen, wie die App geräteübergreifend genutzt wird, kann die App **anonyme** Nutzungsstatistiken mit **Aptabase** senden. Dies ist **standardmäßig deaktiviert**. Beim ersten Start werden Sie gefragt, ob Sie dies erlauben möchten; Sie können Ihre Wahl jederzeit unter **Einstellungen → Datenschutz** ändern.
 
 Wenn Sie zustimmen:
-- Aptabase verarbeitet Daten auf **Servern in der EU** und erhebt **keine personenbezogenen Daten** und **keine dauerhafte Geräte- oder Nutzerkennung** — Ereignisse können nicht zu Ihnen oder Ihrem Gerät zurückverfolgt werden.
-- Es werden nur aggregierte technische Signale erfasst: App-Version, Betriebssystemversion, Gerätetyp sowie diese Ereignisse, jeweils ohne weitere Angaben, sofern nicht anders angegeben:
+- Aptabase verarbeitet Daten auf **Servern in der EU**. Es gibt **keine dauerhafte Geräte- oder Nutzerkennung**, Ereignisse können daher nicht tagesübergreifend Ihnen oder Ihrem Gerät zugeordnet werden.
+- Es werden nur technische Signale erfasst: die App-Version und Build-Nummer, das Betriebssystem und dessen Version, die Sprach- und Regionseinstellung (zum Beispiel `de_AT`), ob es sich um eine Debug-Version handelt, die Version der Aptabase-Bibliothek, eine zufällige Sitzungskennung, die nach einer Stunde ohne Nutzung wechselt, sowie diese Ereignisse, jeweils ohne weitere Angaben, sofern nicht anders angegeben:
   - die App wurde gestartet (`app_started`);
   - ein Geburtstagswunsch wurde geteilt (`wish_shared`) oder kopiert (`wish_copied`) — nicht jedoch der Text des Wunsches oder für wen er war;
   - ein Geburtstag wurde als erledigt markiert, und ob das in der App oder mit dem „Erledigt“-Button der Erinnerung geschah (`birthday_marked_done`) — nicht jedoch, wessen Geburtstag es war. Ein „Erledigt“ bei geschlossener App wird bis zum nächsten Öffnen der App nur als Anzahl auf Ihrem Gerät gespeichert und dann gesendet;
@@ -255,8 +265,9 @@ Wenn Sie zustimmen:
   - der Button, der den Vornamen-Platzhalter in einen Geburtstagswunsch einfügt, wurde getippt (`first_name_inserted`).
 
   **Es werden niemals Geburtstage, Namen, Kontakte oder Nachrichtentexte übermittelt.**
+- Wie jeder Server im Internet erhält Aptabase die IP-Adresse Ihres Geräts und den User-Agent der Anfrage. Nach Angabe von Aptabase werden sie nur im Arbeitsspeicher verwendet und nicht gespeichert: Daraus werden Ihr Land und Ihre Region abgeleitet (kein genauerer Standort), die mit den Ereignissen gespeichert werden, sowie eine pseudonyme Tageskennung, ein Hash mit einem Schlüssel, der alle 24 Stunden wechselt und spätestens nach 48 Stunden gelöscht wird, sodass Ereignisse verschiedener Tage nicht verbunden werden können.
 - Aptabase verarbeitet Daten in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags.
-- Da diese Daten wirklich anonym sind und keiner Person zugeordnet werden können, fallen sie nicht unter die Regeln der DSGVO zu personenbezogenen Daten. Wir legen sie dennoch aus Gründen vollständiger Transparenz hier offen.
+- Ereignisse warten auf Ihrem Gerät, bis sie gesendet sind; unter Android in einer Datei, die nicht in Gerätesicherungen enthalten ist. Wenn Sie Nutzungsstatistiken abschalten, bleiben noch nicht gesendete Ereignisse dort und werden erst gesendet, wenn Sie Nutzungsstatistiken wieder erlauben. Wenn Sie in der App alle Daten löschen, werden auch sie gelöscht.
 
 Wenn Sie nicht zustimmen, wird das Analyse-SDK niemals initialisiert und es werden keine Daten erhoben oder gespeichert.
 
@@ -272,7 +283,7 @@ Sie können die verschlüsselte Backup-Datei auch selbst explizit exportieren (z
 
 #### 3.7 Teilen eines Geburtstagswunsches (optional)
 
-Wenn Sie bei einer Geburtstagswunsch-Nachricht auf **Teilen** oder **Kopieren** tippen, übergibt die App diesen Nachrichtentext — der den Vornamen der Geburtstagsperson enthalten kann — an das native Teilen-Menü oder die Zwischenablage Ihres Geräts, damit Sie ihn über eine App Ihrer Wahl versenden können. Dies ist eine einmalige, von Ihnen ausgelöste Aktion; wir sehen oder speichern den Inhalt dieser Nachricht nicht.
+Wenn Sie bei einer Geburtstagswunsch-Nachricht auf **Teilen** oder **Kopieren** tippen, übergibt die App diesen Nachrichtentext — der den Vornamen der Geburtstagsperson und das Alter, das sie erreicht, enthalten kann — an das native Teilen-Menü oder die Zwischenablage Ihres Geräts, damit Sie ihn über eine App Ihrer Wahl versenden können. Dies ist eine einmalige, von Ihnen ausgelöste Aktion; wir sehen oder speichern den Inhalt dieser Nachricht nicht.
 
 ### 4. Berechtigungen
 
@@ -296,19 +307,21 @@ Die Verarbeitung Ihrer Daten erfolgt auf Grundlage von:
 - **Art. 6 Abs. 1 lit. a DSGVO – Einwilligung:** Sie geben die Geburtstagsdaten aktiv ein oder importieren diese und erteilen die erforderlichen Berechtigungen freiwillig. Die anonymisierte Absturzberichterstattung (Abschnitt 3.4) und die anonymen Nutzungsstatistiken (Abschnitt 3.5) erfolgen jeweils ausschließlich auf Grundlage Ihrer gesonderten, jederzeit widerrufbaren Opt-in-Einwilligung.
 - **Art. 6 Abs. 1 lit. b DSGVO – Vertragserfüllung:** Die Verarbeitung ist erforderlich, um die Kernfunktionalität der App (Geburtstagserinnerungen) bereitzustellen, die Sie in Anspruch nehmen möchten.
 
+Die Geburtstags- und Kontaktdaten anderer Personen, die Sie eingeben oder importieren, verarbeiten Sie selbst für Ihre privaten Zwecke.
+
 ### 6. Speicherdauer
 
 Geburtstagsdaten und Einstellungen werden auf Ihrem Gerät gespeichert, bis Sie diese innerhalb der App löschen oder die App deinstallieren. Wir haben keinen Zugriff auf diese Daten und können sie nicht in Ihrem Namen löschen.
 
-Wenn Sie zugestimmt haben, werden Absturzberichte (Abschnitt 3.4) von Sentry nach spätestens 90 Tagen automatisch gelöscht. Anonyme Nutzungsstatistiken (Abschnitt 3.5) speichert Aptabase bis zu 5 Jahre; da sie Ihnen nicht zugeordnet werden können, ist eine Löschung auf Anfrage nicht möglich. Beides können Sie jederzeit unter **Einstellungen → Datenschutz** beenden.
+Wenn Sie zugestimmt haben, werden Absturzberichte (Abschnitt 3.4) von Sentry nach spätestens 90 Tagen automatisch gelöscht. Anonyme Nutzungsstatistiken (Abschnitt 3.5) speichert Aptabase bis zu 5 Jahre; da Aptabase nicht erkennen kann, welche Ereignisse von Ihnen stammen, ist eine Löschung auf Anfrage nicht möglich. Beides können Sie jederzeit unter **Einstellungen → Datenschutz** beenden.
 
 ### 7. Datenweitergabe
 
-Wir geben Ihre Geburtstags- und Kontaktdaten nicht an Dritte weiter, und die App enthält keine Werbe-SDKs. Es sind zwei externe Anbieter beteiligt: **Sentry** (siehe Abschnitt 3.4), ausschließlich für die anonymisierte Absturzberichterstattung und nur bei Ihrer Zustimmung, sowie **Aptabase** (siehe Abschnitt 3.5) für anonyme, nicht personenbezogene Nutzungsstatistiken und ebenfalls nur bei Ihrer Zustimmung. Beide verarbeiten Daten auf Servern in der EU und handeln als Auftragsverarbeiter in unserem Auftrag auf Grundlage von Auftragsverarbeitungsverträgen. Wenn Sie Ihre Backup-Datei exportieren oder teilen oder einen Geburtstagswunsch teilen, werden diese Daten direkt an die von Ihnen gewählte App bzw. den gewählten Dienst über die Teilen-Funktion Ihres Geräts übergeben — wir sind an dieser Übertragung nicht beteiligt und haben keinen Zugriff darauf.
+Wir geben Ihre Geburtstags- und Kontaktdaten nicht an Dritte weiter, und die App enthält keine Werbe-SDKs. Es sind zwei externe Anbieter beteiligt: **Sentry** (siehe Abschnitt 3.4), ausschließlich für die anonymisierte Absturzberichterstattung und nur bei Ihrer Zustimmung, sowie **Aptabase** (siehe Abschnitt 3.5) für anonyme Nutzungsstatistiken und ebenfalls nur bei Ihrer Zustimmung. Beide verarbeiten Daten auf Servern in der EU und handeln als Auftragsverarbeiter in unserem Auftrag auf Grundlage von Auftragsverarbeitungsverträgen. Wenn Sie Ihre Backup-Datei exportieren oder teilen oder einen Geburtstagswunsch teilen, werden diese Daten direkt an die von Ihnen gewählte App bzw. den gewählten Dienst über die Teilen-Funktion Ihres Geräts übergeben — wir sind an dieser Übertragung nicht beteiligt und haben keinen Zugriff darauf.
 
 ### 8. Drittanbieter-Bibliotheken
 
-Die App verwendet Open-Source-Bibliotheken für ihre Kernfunktionen (Benutzeroberfläche, lokale Benachrichtigungen, lokale Datenbank, Navigation); keine davon überträgt personenbezogene Daten an externe Server. Zwei Bibliotheken übertragen Daten extern: das **Sentry**-Absturzberichts-SDK (nur nach Ihrer Zustimmung, Abschnitt 3.4) und das **Aptabase**-Analyse-SDK (anonyme, nicht personenbezogene Statistiken, Abschnitt 3.5).
+Die App verwendet Open-Source-Bibliotheken für ihre Kernfunktionen (Benutzeroberfläche, lokale Benachrichtigungen, lokale Datenbank, Navigation); keine davon überträgt personenbezogene Daten an externe Server. Zwei Bibliotheken übertragen Daten extern: das **Sentry**-Absturzberichts-SDK (nur nach Ihrer Zustimmung, Abschnitt 3.4) und das **Aptabase**-Analyse-SDK (anonyme Statistiken, Abschnitt 3.5).
 
 ### 9. Datenschutz von Kindern
 
@@ -322,7 +335,6 @@ Als betroffene Person haben Sie folgende Rechte:
 - **Recht auf Berichtigung** (Art. 16 DSGVO): Sie können jeden Eintrag direkt in der App bearbeiten.
 - **Recht auf Löschung** (Art. 17 DSGVO): Sie können einzelne Einträge oder alle Daten innerhalb der App löschen oder die App deinstallieren.
 - **Recht auf Datenübertragbarkeit** (Art. 20 DSGVO): Sie können Ihre Geburtstagsdaten jederzeit über **Einstellungen → Datensicherung** als Backup-Datei exportieren (siehe Abschnitt 3.6).
-- **Widerspruchsrecht** (Art. 21 DSGVO): Sie können jede Berechtigung jederzeit in Ihren Geräteeinstellungen widerrufen.
 - **Recht auf Widerruf der Einwilligung** (Art. 7 Abs. 3 DSGVO): Sie können Ihre Einwilligung zu Absturzberichten und Nutzungsstatistiken jederzeit unter **Einstellungen → Datenschutz** widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.
 
 Da alle Daten lokal auf Ihrem Gerät gespeichert sind und wir keinen Zugriff darauf haben, können die meisten Rechte direkt in der App ausgeübt werden.
