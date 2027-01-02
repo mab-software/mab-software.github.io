@@ -4,7 +4,7 @@
 
 ## English
 
-**Last updated: December 2026**
+**Last updated: January 2027**
 
 ### 1. Data Controller
 
@@ -14,7 +14,8 @@ This app is developed and operated by:
 Klosterwiesgasse 107a, 8010 Graz<br>
 Austria
 
-Email: service@mab-software.at
+Email: service@mab-software.at<br>
+Imprint: [mab-software.github.io/imprint](https://mab-software.github.io/imprint)
 
 ### 2. Overview
 
@@ -27,6 +28,8 @@ Evenpot splits shared expenses within groups, such as a trip or a flat share, an
 #### 3.1 Groups and expenses
 
 The app stores what you enter: group names, the names of the group members, expense descriptions, amounts, currencies, dates, who paid and how each expense is split, and payments between members. Group members are usually other people; please only enter what they would expect to be shared within the group.
+
+On first start the app adds three example groups with made-up names and amounts, so you can see how it works. They stay on your device like your own groups; you can delete them or restore them in App settings.
 
 #### 3.2 Your name and which member you are
 
@@ -64,7 +67,7 @@ To see which features are used, the app can send usage statistics using **Aptaba
 
 If you allow it:
 - The app sends these events, each without any further details unless noted:
-  - the app was started (`app_started`), with only a rough number of your groups: 0, 1–5, 6–20 or more than 20 (`groups_loaded`);
+  - the app was started (`app_started`) and, as a second event, a rough number of your groups, examples not counted (`groups_loaded`): 0, 1–5, 6–20 or more than 20;
   - a group was created (`group_created`), an expense was added (`expense_added`) or a payment between members was recorded (`repayment_added`);
   - the share menu was opened with a group's report (`report_shared`), or a report was imported (`report_imported`);
   - fetching exchange rates was allowed (`rates_allowed`) or declined (`rates_declined`) when the app asked;
@@ -149,7 +152,7 @@ For any privacy-related questions, please contact us at:
 
 ## Deutsch
 
-**Stand: Dezember 2026**
+**Stand: Januar 2027**
 
 ### 1. Verantwortlicher
 
@@ -159,7 +162,8 @@ Diese App wird entwickelt und betrieben von:
 Klosterwiesgasse 107a, 8010 Graz<br>
 Österreich
 
-E-Mail: service@mab-software.at
+E-Mail: service@mab-software.at<br>
+Impressum: [mab-software.github.io/imprint](https://mab-software.github.io/imprint)
 
 ### 2. Überblick
 
@@ -172,6 +176,8 @@ Evenpot teilt gemeinsame Ausgaben in Gruppen auf, etwa auf einer Reise oder in e
 #### 3.1 Gruppen und Ausgaben
 
 Die App speichert, was Sie eingeben: Gruppennamen, die Namen der Gruppenmitglieder, Beschreibungen, Beträge, Währungen und Daten der Ausgaben, wer bezahlt hat und wie jede Ausgabe aufgeteilt ist, sowie Zahlungen zwischen Mitgliedern. Gruppenmitglieder sind meist andere Personen; geben Sie bitte nur ein, was diese innerhalb der Gruppe erwarten würden.
+
+Beim ersten Start legt die App drei Beispielgruppen mit erfundenen Namen und Beträgen an, damit Sie sehen, wie sie funktioniert. Sie bleiben wie Ihre eigenen Gruppen auf Ihrem Gerät; Sie können sie löschen oder in den App-Einstellungen wiederherstellen.
 
 #### 3.2 Ihr Name und welches Mitglied Sie sind
 
@@ -209,7 +215,7 @@ Um zu sehen, welche Funktionen genutzt werden, kann die App Nutzungsstatistiken 
 
 Wenn Sie es erlauben:
 - Die App sendet diese Ereignisse, jeweils ohne weitere Angaben, sofern nicht anders angegeben:
-  - die App wurde gestartet (`app_started`), mit nur einer groben Anzahl Ihrer Gruppen: 0, 1–5, 6–20 oder mehr als 20 (`groups_loaded`);
+  - die App wurde gestartet (`app_started`) und, als zweites Ereignis, eine grobe Anzahl Ihrer Gruppen ohne die Beispiele (`groups_loaded`): 0, 1–5, 6–20 oder mehr als 20;
   - eine Gruppe wurde angelegt (`group_created`), eine Ausgabe hinzugefügt (`expense_added`) oder eine Zahlung zwischen Mitgliedern erfasst (`repayment_added`);
   - das Teilen-Menü wurde mit dem Bericht einer Gruppe geöffnet (`report_shared`) oder ein Bericht importiert (`report_imported`);
   - das Abrufen von Wechselkursen wurde auf die Frage der App erlaubt (`rates_allowed`) oder abgelehnt (`rates_declined`);
